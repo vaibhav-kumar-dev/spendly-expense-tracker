@@ -20,18 +20,18 @@ function ChartTooltip({ active, payload }: { active?: boolean; payload?: Readonl
   if (!active || !payload?.length) return null;
   const p = payload[0].payload as Point;
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white/95 px-3.5 py-2.5 text-xs shadow-xl backdrop-blur dark:border-white/10 dark:bg-zinc-900/95">
-      <p className="mb-1.5 font-semibold text-zinc-900 dark:text-zinc-100">{monthLabel(p.key)}</p>
-      <p className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
+    <div className="rounded-2xl border border-white/10 bg-forest-900/95 px-3.5 py-2.5 text-xs text-mint-50 shadow-xl backdrop-blur">
+      <p className="mb-1.5 font-display text-sm font-bold">{monthLabel(p.key)}</p>
+      <p className="flex items-center gap-2 text-mint-100/75">
         <span className="size-2 rounded-full bg-emerald-500" /> Income
-        <span className="tabular ml-auto pl-4 font-semibold text-zinc-900 dark:text-zinc-100">{formatMoney(p.income, currency)}</span>
+        <span className="tabular ml-auto pl-4 font-semibold text-white">{formatMoney(p.income, currency)}</span>
       </p>
-      <p className="mt-1 flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-        <span className="size-2 rounded-full bg-rose-400" /> Expenses
-        <span className="tabular ml-auto pl-4 font-semibold text-zinc-900 dark:text-zinc-100">{formatMoney(p.expense, currency)}</span>
+      <p className="mt-1 flex items-center gap-2 text-mint-100/75">
+        <span className="size-2 rounded-full bg-[#ff7a59]" /> Expenses
+        <span className="tabular ml-auto pl-4 font-semibold text-white">{formatMoney(p.expense, currency)}</span>
       </p>
-      <p className="mt-1.5 border-t border-zinc-100 pt-1.5 text-zinc-500 dark:border-white/10 dark:text-zinc-400">
-        Net <span className="tabular font-semibold text-emerald-600 dark:text-emerald-400">{formatMoney(p.income - p.expense, currency)}</span>
+      <p className="mt-1.5 border-t border-white/10 pt-1.5 text-mint-100/70">
+        Net <span className="tabular font-semibold text-zest-300">{formatMoney(p.income - p.expense, currency)}</span>
       </p>
     </div>
   );
@@ -53,8 +53,8 @@ export function CashFlowChart({ className = '' }: { className?: string }) {
   const totalIn = data.reduce((a, d) => a + d.income, 0);
   const totalOut = data.reduce((a, d) => a + d.expense, 0);
 
-  const grid = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(24,24,27,0.06)';
-  const tick = theme === 'dark' ? '#71717a' : '#a1a1aa';
+  const grid = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(11,42,29,0.07)';
+  const tick = theme === 'dark' ? '#7d9488' : '#7b8f84';
 
   return (
     <Card className={`flex flex-col p-5 ${className}`}>
@@ -68,7 +68,7 @@ export function CashFlowChart({ className = '' }: { className?: string }) {
               <span className="tabular font-semibold text-zinc-800 dark:text-zinc-200">{formatCompactMoney(totalIn, currency)}</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-rose-400" aria-hidden /> Out{' '}
+              <span className="size-2.5 rounded-full bg-[#ff7a59]" aria-hidden /> Out{' '}
               <span className="tabular font-semibold text-zinc-800 dark:text-zinc-200">{formatCompactMoney(totalOut, currency)}</span>
             </span>
           </div>
@@ -79,12 +79,12 @@ export function CashFlowChart({ className = '' }: { className?: string }) {
           <AreaChart data={data} margin={{ top: 8, right: 4, left: -8, bottom: 0 }}>
             <defs>
               <linearGradient id="gIncome" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10b981" stopOpacity={0.35} />
+                <stop offset="0%" stopColor="#10b981" stopOpacity={0.4} />
                 <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="gExpense" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fb7185" stopOpacity={0.28} />
-                <stop offset="100%" stopColor="#fb7185" stopOpacity={0} />
+                <stop offset="0%" stopColor="#ff7a59" stopOpacity={0.25} />
+                <stop offset="100%" stopColor="#ff7a59" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke={grid} />
@@ -104,19 +104,19 @@ export function CashFlowChart({ className = '' }: { className?: string }) {
               strokeWidth={2.5}
               fill="url(#gIncome)"
               isAnimationActive={!reduce}
-              animationDuration={1100}
-              activeDot={{ r: 5, strokeWidth: 2, stroke: theme === 'dark' ? '#0a0f0d' : '#fff' }}
+              animationDuration={900}
+              activeDot={{ r: 5, strokeWidth: 2, stroke: theme === 'dark' ? '#0c1a13' : '#fff' }}
             />
             <Area
               type="monotone"
               dataKey="expense"
-              stroke="#fb7185"
+              stroke="#ff7a59"
               strokeWidth={2.5}
               fill="url(#gExpense)"
               isAnimationActive={!reduce}
-              animationDuration={1100}
-              animationBegin={150}
-              activeDot={{ r: 5, strokeWidth: 2, stroke: theme === 'dark' ? '#0a0f0d' : '#fff' }}
+              animationDuration={900}
+              animationBegin={120}
+              activeDot={{ r: 5, strokeWidth: 2, stroke: theme === 'dark' ? '#0c1a13' : '#fff' }}
             />
           </AreaChart>
         </ResponsiveContainer>

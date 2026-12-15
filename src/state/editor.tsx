@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { Modal } from '../components/ui/Modal';
 import { TransactionForm } from '../components/transactions/TransactionForm';
 import { useDeleteWithUndo } from '../hooks/useDeleteWithUndo';
+import { emitCoinPop } from '../lib/coinEvents';
 import { useStore } from './store';
 import { useToast } from './toast';
 import type { Transaction } from '../types';
@@ -54,7 +55,8 @@ export function EditorProvider({ children }: { children: ReactNode }) {
               toast('Transaction updated');
             } else {
               addTransaction(tx);
-              toast(tx.type === 'income' ? 'Income added' : 'Expense added');
+              emitCoinPop(tx.type);
+              toast(tx.type === 'income' ? 'Income added' : 'Expense added', { coin: true });
             }
             close();
           }}

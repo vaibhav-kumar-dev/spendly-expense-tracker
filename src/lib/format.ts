@@ -38,3 +38,14 @@ export const formatCompactMoney = (value: number, currency: CurrencyCode) => {
 
 export const formatPercent = (value: number, digits = 1) =>
   `${value > 0 ? '+' : ''}${value.toFixed(digits)}%`;
+
+/** Splits a formatted amount into the big part ("₹22,501") and the cents (".54") for display typography. */
+export const moneyParts = (value: number, currency: CurrencyCode) => {
+  const { locale } = CURRENCIES[currency];
+  const parts = getFormatter(`${currency}-parts`, () =>
+    new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  ).formatToParts(value);
+  const cut = parts.findIndex((p) => p.type === 'decimal');
+  const join = (list: Intl.NumberFormatPart[]) => list.map((p) => p.value).join('');
+  return cut === -1 ? { main: join(parts), fraction: '' } : { main: join(parts.slice(0, cut)), fraction: join(parts.slice(cut)) };
+};

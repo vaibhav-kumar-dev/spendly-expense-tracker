@@ -1,11 +1,13 @@
 # Spendly — Personal Expense & Income Tracker
 
-A fast, private money tracker with animated dashboards, category budgets and CSV export — all in the browser, no sign-up.
+Money you can touch: a private expense tracker with a 3D coin-stack hero, a bento dashboard, category budgets and CSV export — all in the browser, no sign-up.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-r187-000000?logo=threedotjs&logoColor=white)
+![React Three Fiber](https://img.shields.io/badge/React_Three_Fiber-9-1f2937)
 ![Motion](https://img.shields.io/badge/Motion-Framer-FF0055?logo=framer&logoColor=white)
 ![Recharts](https://img.shields.io/badge/Recharts-3-22B5BF)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
@@ -29,7 +31,8 @@ A fast, private money tracker with animated dashboards, category budgets and CSV
 
 ## Features
 
-- **Dashboard** — balance, income, expenses and savings rate cards with count-up numbers and trend chips (month-to-date vs the same days last month).
+- **3D hero** — a floating stack of glossy coins and a tilted metal debit card, built procedurally with three.js; coins flip and drop into place on load, the scene tilts toward your pointer, and a coin pops off the stack whenever you add a transaction.
+- **Bento dashboard** — a colour-blocked balance hero with an activity ticker, plus income, expense and savings-rate tiles with count-up display numbers, sparklines and trend chips (month-to-date vs the same days last month).
 - **Cash-flow chart** — income vs expenses for the last 6 months, with gradient areas and a rich tooltip.
 - **Spending by category** — animated donut with hover focus, switchable between this month and 6 months, plus an animated legend.
 - **Transactions** — search, month selector, income/expense toggle and category chips; grouped by day with daily net totals and smooth layout animations.
@@ -42,11 +45,21 @@ A fast, private money tracker with animated dashboards, category budgets and CSV
 - **Local-first** — ~63 realistic demo transactions over 6 months, saved in `localStorage`, with a one-click “Reset demo data” (undoable).
 - **Accessible** — keyboard friendly (Esc closes dialogs, focus trap, arrow keys on segmented controls, `N` adds a transaction), visible focus rings, labelled icon buttons, and `prefers-reduced-motion` support.
 
+## 3D & motion
+
+- **The scene** — everything is generated in code: coins are lathed profiles with a raised rim, a canvas-drawn “S” emblem and a reeded edge (bump maps); the card is a rounded box with a clearcoat finish and a canvas-printed face. Reflections come from drei `<Environment>` built only from `<Lightformer>`s, so nothing is downloaded from a CDN.
+- **Animation** — coins fall with gravity, flip one and a half turns and bounce once as they land; three loose coins orbit the stack; the whole rig sways, bobs and tilts toward the mouse. Adding a transaction fires a tiny `EventTarget` event that makes the top coin jump, spin and glow with a ring flash. Toasts for new entries show a CSS 3D spinning coin, and empty states use a small spinning WebGL coin.
+- **Performance** — three.js, React Three Fiber and drei sit in a lazily loaded chunk, so the dashboard paints first behind an SVG illustration that cross-fades to the canvas. Pixel ratio is capped (1.5 desktop, 1.25 phone), rendering pauses when the canvas is off-screen (IntersectionObserver) or the tab is hidden, coins share geometry and materials (~15k triangles in total), and the environment map renders once.
+- **Accessibility & fallbacks** — with `prefers-reduced-motion` the scene renders one settled still frame and the ticker stops; without WebGL (or if the scene throws) the static SVG illustration stays in place.
+- **Design language** — Bricolage Grotesque display numbers, DM Sans body, emerald/mint and deep forest with a lime pop, film grain, a pointer-following spotlight on tiles, magnetic buttons and a floating dock on phones.
+
 ## Tech stack
 
 - **React 19 + TypeScript** — component model plus strict typing keeps money logic safe.
 - **Vite** — instant dev server and a small static build that drops straight onto GitHub Pages.
-- **Tailwind CSS v4** — utility-first styling with a class-based dark mode and a tiny custom `glass` utility.
+- **Tailwind CSS v4** — utility-first styling with a class-based dark mode, brand colour tokens in `@theme` and small custom utilities (tile surface, grain, display numbers).
+- **three.js + React Three Fiber + drei** — declarative, procedural 3D for the coin-stack hero and spinning coins, kept out of the main bundle.
+- **Fontsource (Bricolage Grotesque, DM Sans)** — self-hosted variable fonts, no third-party font requests.
 - **Motion (Framer Motion)** — springy layout animations, shared-layout pills, sheets, toasts and count-ups.
 - **Recharts** — composable SVG charts for the cash-flow area chart and category donut.
 - **lucide-react** — a clean, consistent icon set for categories and UI.
@@ -66,13 +79,14 @@ src/
 ├── App.tsx                 # providers, layout shell, hash routing
 ├── components/
 │   ├── budgets/            # BudgetCard, BudgetBar
-│   ├── dashboard/          # StatCard, CashFlowChart, CategoryDonut, RecentTransactions, BudgetSnapshot
-│   ├── layout/             # Sidebar, MobileHeader, MobileTabBar, PageHeader, ThemeToggle, CurrencySwitch
+│   ├── dashboard/          # BalanceHero, StatCard, CashFlowChart, CategoryDonut, RecentTransactions, BudgetSnapshot
+│   ├── layout/             # Sidebar, MobileHeader, MobileTabBar (dock), PageHeader, ThemeToggle, CurrencySwitch
+│   ├── three/              # Hero3D + MiniCoin (lazy wrappers), MoneyScene, MiniCoinScene, coinKit, SVG fallback
 │   ├── transactions/       # TransactionForm, TransactionRow
-│   └── ui/                 # Card, Modal, Segmented, MonthSelect, Skeleton, CategoryIcon
+│   └── ui/                 # Card, Modal, Segmented, MagneticButton, CssCoin, ErrorBoundary, Skeleton, …
 ├── data/                   # categories and demo data
-├── hooks/                  # useHashRoute, useCountUp, useMediaQuery, useAppActions, useDeleteWithUndo
-├── lib/                    # dates, money formatting, stats, budgets, CSV
+├── hooks/                  # useHashRoute, useCountUp, useMediaQuery, useSpotlight, useInView, useAppActions, …
+├── lib/                    # dates, money formatting, stats, budgets, CSV, coin events, WebGL probe
 ├── state/                  # store, theme, toast and editor providers
 └── views/                  # Dashboard, Transactions, Budgets
 ```

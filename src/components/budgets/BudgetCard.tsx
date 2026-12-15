@@ -61,11 +61,11 @@ export function BudgetCard({ category, spent, limit, daysLeft, delay, onSave }: 
       <div className="flex items-center gap-3">
         <CategoryIcon category={category} size="lg" />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-semibold">{meta.label}</h3>
+          <h3 className="truncate font-display text-lg font-bold tracking-[-0.03em]">{meta.label}</h3>
           {limit > 0 ? (
             <p className={`text-xs font-semibold ${STATUS_STYLES[status].text}`}>{STATUS_STYLES[status].label}</p>
           ) : (
-            <p className="text-xs font-medium text-zinc-400">No budget set</p>
+            <p className="text-xs font-medium text-zinc-500">No budget set</p>
           )}
         </div>
         {!editing && (
@@ -120,15 +120,15 @@ export function BudgetCard({ category, spent, limit, daysLeft, delay, onSave }: 
                   }}
                   aria-invalid={!!error}
                   aria-describedby={`${inputId}-error`}
-                  className={`tabular h-10 w-full rounded-xl border bg-white pr-3 pl-8 text-sm font-semibold transition focus:ring-4 focus:ring-emerald-500/15 focus:outline-none dark:bg-white/[0.04] ${
-                    error ? 'border-rose-400 dark:border-rose-500/70' : 'border-zinc-200 focus:border-emerald-500 dark:border-white/10'
+                  className={`tabular h-10 w-full rounded-full border bg-white pr-3 pl-8 text-sm font-semibold transition focus:ring-4 focus:ring-emerald-500/15 focus:outline-none dark:bg-white/[0.04] ${
+                    error ? 'border-rose-400 dark:border-rose-500/70' : 'border-forest-800/15 focus:border-emerald-500 dark:border-white/10'
                   }`}
                 />
               </div>
               <button
                 type="submit"
                 aria-label="Save budget"
-                className="grid size-10 place-items-center rounded-xl bg-emerald-500 text-white shadow-md shadow-emerald-500/25 transition active:scale-90"
+                className="grid size-10 place-items-center rounded-full bg-zest-400 text-forest-900 shadow-md shadow-zest-500/30 transition active:scale-90"
               >
                 <Check className="size-4" aria-hidden />
               </button>
@@ -136,7 +136,7 @@ export function BudgetCard({ category, spent, limit, daysLeft, delay, onSave }: 
                 type="button"
                 onClick={() => setEditing(false)}
                 aria-label="Cancel editing"
-                className="grid size-10 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-zinc-800 active:scale-90 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-100"
+                className="grid size-10 place-items-center rounded-full border border-forest-800/15 text-zinc-500 transition hover:text-zinc-800 active:scale-90 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -159,9 +159,9 @@ export function BudgetCard({ category, spent, limit, daysLeft, delay, onSave }: 
         ) : (
           <motion.div key="view" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
             <div className="mt-4 flex items-end justify-between gap-2">
-              <p className="tabular text-xl font-extrabold tracking-tight">
+              <p className="num-display text-[1.7rem]">
                 {formatMoney(spent, currency, { decimals: false })}
-                <span className="text-sm font-medium text-zinc-400"> / {limit > 0 ? formatMoney(limit, currency, { decimals: false }) : '—'}</span>
+                <span className="font-sans text-sm font-medium tracking-normal text-zinc-500"> / {limit > 0 ? formatMoney(limit, currency, { decimals: false }) : '—'}</span>
               </p>
               {limit > 0 && <span className={`tabular text-sm font-bold ${STATUS_STYLES[status].text}`}>{Math.round(pct)}%</span>}
             </div>
@@ -170,7 +170,7 @@ export function BudgetCard({ category, spent, limit, daysLeft, delay, onSave }: 
             </div>
             <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
               {limit <= 0 ? (
-                <button type="button" onClick={startEdit} className="font-semibold text-emerald-600 dark:text-emerald-400">
+                <button type="button" onClick={startEdit} className="font-semibold text-forest-600 underline decoration-zest-400 decoration-2 underline-offset-4 dark:text-zest-300">
                   Set a monthly budget
                 </button>
               ) : remaining < 0 ? (

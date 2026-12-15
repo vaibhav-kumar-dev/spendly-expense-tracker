@@ -27,7 +27,7 @@ export function BudgetSnapshot({ className = '' }: { className?: string }) {
         title="Budget watch"
         subtitle="Categories closest to their limit"
         action={
-          <a href="#/budgets" className="group inline-flex items-center gap-1 rounded-lg text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+          <a href="#/budgets" className="group inline-flex items-center gap-1 rounded-full bg-forest-800/[0.06] px-3 py-1.5 text-sm font-semibold text-forest-700 transition hover:bg-forest-800/10 dark:bg-white/[0.06] dark:text-zest-300 dark:hover:bg-white/10">
             Budgets <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </a>
         }

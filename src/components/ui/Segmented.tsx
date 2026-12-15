@@ -42,7 +42,7 @@ export function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={`inline-flex rounded-xl bg-zinc-100 p-1 dark:bg-white/[0.06] ${className}`}
+      className={`inline-flex rounded-full bg-forest-800/[0.07] p-1 dark:bg-white/[0.06] ${className}`}
     >
       {options.map((o) => {
         const active = o.value === value;
@@ -55,14 +55,14 @@ export function Segmented<T extends string>({
             aria-label={o.ariaLabel}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.value)}
-            className={`relative flex-1 rounded-lg font-semibold whitespace-nowrap transition-colors ${
+            className={`relative flex-1 rounded-full font-semibold whitespace-nowrap transition-colors ${
               size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm'
-            } ${active ? 'text-zinc-900 dark:text-white' : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'}`}
+            } ${active ? 'text-ink dark:text-white' : 'text-zinc-500 hover:text-ink dark:text-zinc-400 dark:hover:text-zinc-200'}`}
           >
             {active && (
               <motion.span
                 layoutId={`seg-${id}`}
-                className={`absolute inset-0 rounded-lg ${activeClassName}`}
+                className={`absolute inset-0 rounded-full ${activeClassName}`}
                 transition={{ type: 'spring', stiffness: 500, damping: 38 }}
               />
             )}

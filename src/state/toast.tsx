@@ -1,15 +1,18 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CircleAlert, CircleCheck, Undo2, X } from 'lucide-react';
+import { CssCoin } from '../components/ui/CssCoin';
 
 interface Toast {
   id: number;
   message: string;
   tone: 'success' | 'info' | 'error';
   action?: { label: string; onClick: () => void };
+  /** Show the spinning coin instead of the tick (money added) */
+  coin?: boolean;
 }
 
-type ShowToast = (message: string, opts?: { tone?: Toast['tone']; action?: Toast['action'] }) => void;
+type ShowToast = (message: string, opts?: { tone?: Toast['tone']; action?: Toast['action']; coin?: boolean }) => void;
 
 const ToastContext = createContext<ShowToast | null>(null);
 
@@ -27,7 +30,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const show = useCallback<ShowToast>(
     (message, opts = {}) => {
       const id = nextId.current++;
-      setToasts((t) => [...t.slice(-2), { id, message, tone: opts.tone ?? 'success', action: opts.action }]);
+      setToasts((t) => [...t.slice(-2), { id, message, tone: opts.tone ?? 'success', action: opts.action, coin: opts.coin }]);
       timers.current.set(id, window.setTimeout(() => dismiss(id), opts.action ? 6000 : 3500));
     },
     [dismiss],
@@ -38,7 +41,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:items-end lg:px-6"
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:items-end lg:px-6"
       >
         <AnimatePresence initial={false}>
           {toasts.map((t) => {
@@ -52,13 +55,19 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 exit={{ opacity: 0, y: 12, scale: 0.96, transition: { duration: 0.18 } }}
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                 role="status"
-                className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white/95 py-2.5 pr-2 pl-3.5 text-sm shadow-xl shadow-zinc-900/10 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/95 dark:shadow-black/40"
+                className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-[1.4rem] border border-white/10 bg-forest-900/95 py-2 pr-2 pl-2.5 text-sm text-mint-50 shadow-2xl shadow-forest-950/30 backdrop-blur-xl dark:bg-[#10251b]/95 dark:shadow-black/50"
               >
-                <Icon
-                  className={`size-5 shrink-0 ${t.tone === 'error' ? 'text-rose-500' : t.tone === 'info' ? 'text-sky-500' : 'text-emerald-500'}`}
-                  aria-hidden
-                />
-                <span className="min-w-0 flex-1 font-medium text-zinc-800 dark:text-zinc-100">{t.message}</span>
+                {t.coin ? (
+                  <CssCoin className="size-7 shrink-0" />
+                ) : (
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/10">
+                    <Icon
+                      className={`size-[18px] ${t.tone === 'error' ? 'text-rose-400' : t.tone === 'info' ? 'text-mint-300' : 'text-zest-300'}`}
+                      aria-hidden
+                    />
+                  </span>
+                )}
+                <span className="min-w-0 flex-1 font-medium">{t.message}</span>
                 {t.action && (
                   <button
                     type="button"
@@ -66,7 +75,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       t.action?.onClick();
                       dismiss(t.id);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold text-emerald-700 transition hover:bg-emerald-50 active:scale-95 dark:text-emerald-400 dark:hover:bg-emerald-400/10"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-zest-400 px-3 py-1.5 font-bold text-forest-900 transition hover:bg-zest-300 active:scale-95"
                   >
                     <Undo2 className="size-4" aria-hidden />
                     {t.action.label}
@@ -76,7 +85,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   type="button"
                   aria-label="Dismiss notification"
                   onClick={() => dismiss(t.id)}
-                  className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+                  className="rounded-full p-1.5 text-mint-100/60 transition hover:bg-white/10 hover:text-white"
                 >
                   <X className="size-4" aria-hidden />
                 </button>

@@ -7,9 +7,10 @@ interface Props {
   label: string;
   size?: 'sm' | 'md';
   delay?: number;
+  trackClassName?: string;
 }
 
-export function BudgetBar({ spent, limit, label, size = 'md', delay = 0 }: Props) {
+export function BudgetBar({ spent, limit, label, size = 'md', delay = 0, trackClassName = 'bg-forest-800/[0.08] dark:bg-white/[0.07]' }: Props) {
   const reduce = useReducedMotion();
   const pct = limit > 0 ? (spent / limit) * 100 : 0;
   const status = budgetStatus(spent, limit);
@@ -21,7 +22,7 @@ export function BudgetBar({ spent, limit, label, size = 'md', delay = 0 }: Props
       aria-valuemax={100}
       aria-valuenow={Math.round(Math.min(pct, 100))}
       aria-valuetext={`${Math.round(pct)}% used, ${STATUS_STYLES[status].label.toLowerCase()}`}
-      className={`relative w-full overflow-hidden rounded-full bg-zinc-200/80 dark:bg-white/[0.07] ${size === 'sm' ? 'h-1.5' : 'h-2.5'}`}
+      className={`relative w-full overflow-hidden rounded-full ${trackClassName} ${size === 'sm' ? 'h-2' : 'h-3'}`}
     >
       <motion.div
         className={`absolute inset-y-0 left-0 rounded-full bg-gradient-to-r ${STATUS_STYLES[status].bar}`}

@@ -6,15 +6,20 @@ import { CurrencySwitch } from './CurrencySwitch';
 import { Credit } from './Credit';
 import { Logo } from './Logo';
 import { NAV, routeHref } from './nav';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Sidebar({ route }: { route: Route }) {
   const { exportCSV, reset } = useAppActions();
+  const quiet =
+    'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition hover:bg-forest-800/[0.05] hover:text-ink dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100';
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-zinc-200/70 px-4 py-6 lg:flex dark:border-white/[0.06]">
-      <div className="px-2">
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col px-4 py-6 lg:flex">
+      <div className="flex items-center justify-between px-2">
         <Logo />
+        <ThemeToggle />
       </div>
-      <nav aria-label="Main" className="mt-8 space-y-1">
+      <p className="mt-8 px-3 text-[11px] font-semibold tracking-[0.14em] text-zinc-400 uppercase dark:text-zinc-500">Menu</p>
+      <nav aria-label="Main" className="mt-2 space-y-1">
         {NAV.map(({ route: r, label, icon: Icon }) => {
           const active = r === route;
           return (
@@ -22,14 +27,14 @@ export function Sidebar({ route }: { route: Route }) {
               key={r}
               href={routeHref(r)}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                active ? 'text-emerald-700 dark:text-emerald-300' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+              className={`relative flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors ${
+                active ? 'text-zest-300 dark:text-forest-900' : 'text-zinc-600 hover:text-ink dark:text-zinc-400 dark:hover:text-zinc-100'
               }`}
             >
               {active && (
                 <motion.span
                   layoutId="sidebar-active"
-                  className="absolute inset-0 rounded-xl bg-emerald-500/10 ring-1 ring-emerald-500/15 dark:bg-emerald-400/10"
+                  className="absolute inset-0 rounded-full bg-forest-800 shadow-lg shadow-forest-800/25 dark:bg-zest-400 dark:shadow-zest-400/15"
                   transition={{ type: 'spring', stiffness: 450, damping: 36 }}
                 />
               )}
@@ -41,25 +46,17 @@ export function Sidebar({ route }: { route: Route }) {
       </nav>
 
       <div className="mt-auto space-y-4">
-        <div className="glass p-3.5">
+        <div className="glass !rounded-3xl p-3.5">
           <p className="mb-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400">Display currency</p>
           <CurrencySwitch />
-          <p className="mt-2 text-[11px] leading-snug text-zinc-400 dark:text-zinc-500">Formatting only — amounts are not converted.</p>
+          <p className="mt-2 text-[11px] leading-snug text-zinc-500">Formatting only — amounts are not converted.</p>
         </div>
         <div className="space-y-0.5">
-          <button
-            type="button"
-            onClick={() => exportCSV()}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100"
-          >
+          <button type="button" onClick={() => exportCSV()} className={quiet}>
             <Download className="size-4" aria-hidden />
             Export all to CSV
           </button>
-          <button
-            type="button"
-            onClick={reset}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100"
-          >
+          <button type="button" onClick={reset} className={quiet}>
             <RotateCcw className="size-4" aria-hidden />
             Reset demo data
           </button>

@@ -56,7 +56,7 @@ export function TransactionRow({ tx, onEdit, onDelete, swipeable = false, meta }
         dragDirectionLock
         onDragEnd={onDragEnd}
         className={`relative flex items-center gap-3 rounded-2xl px-2 py-2.5 transition-colors sm:px-3 ${
-          swipeable ? 'active:bg-zinc-100/70 dark:active:bg-white/[0.04]' : 'hover:bg-zinc-100/70 dark:hover:bg-white/[0.04]'
+          swipeable ? 'active:bg-forest-800/[0.04] dark:active:bg-white/[0.04]' : 'hover:bg-forest-800/[0.04] dark:hover:bg-white/[0.04]'
         }`}
       >
         <button
@@ -67,14 +67,14 @@ export function TransactionRow({ tx, onEdit, onDelete, swipeable = false, meta }
         >
           <CategoryIcon category={tx.category} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{tx.note}</span>
+            <span className="block truncate text-sm font-semibold text-ink dark:text-zinc-100">{tx.note}</span>
             <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
               {cat.label}
               {meta && <> · {meta}</>}
             </span>
           </span>
           <span
-            className={`tabular shrink-0 text-sm font-bold ${income ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-900 dark:text-zinc-100'}`}
+            className={`tabular shrink-0 font-display text-[15px] font-bold tracking-[-0.02em] ${income ? 'text-emerald-600 dark:text-zest-300' : 'text-ink dark:text-zinc-100'}`}
           >
             {income ? '+' : '−'}
             {formatMoney(tx.amount, currency)}

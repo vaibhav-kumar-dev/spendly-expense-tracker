@@ -60,7 +60,7 @@ export function Modal({ open, onClose, title, description, children }: Props) {
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
           <motion.div
-            className="absolute inset-0 bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60"
+            className="absolute inset-0 bg-forest-950/45 backdrop-blur-sm dark:bg-black/65"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -71,7 +71,7 @@ export function Modal({ open, onClose, title, description, children }: Props) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
-            className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-zinc-200/80 bg-white shadow-2xl sm:max-w-lg sm:rounded-3xl dark:border-white/10 dark:bg-zinc-900"
+            className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[2rem] border border-forest-800/10 bg-white shadow-2xl sm:max-w-lg sm:rounded-[2rem] dark:border-white/10 dark:bg-[#0b1912]"
             initial={isDesktop ? { opacity: 0, scale: 0.95, y: 12 } : { y: '100%' }}
             animate={isDesktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
             exit={isDesktop ? { opacity: 0, scale: 0.96, y: 8, transition: { duration: 0.15 } } : { y: '100%', transition: { duration: 0.22 } }}
@@ -87,7 +87,7 @@ export function Modal({ open, onClose, title, description, children }: Props) {
               {!isDesktop && <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-zinc-300 dark:bg-white/20" aria-hidden />}
               <div className="flex items-start justify-between gap-4 px-5 pt-4 pb-2 sm:px-6 sm:pt-6">
                 <div>
-                  <h2 id="modal-title" className="text-lg font-bold tracking-tight">
+                  <h2 id="modal-title" className="font-display text-2xl font-bold tracking-[-0.04em]">
                     {title}
                   </h2>
                   {description && <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">{description}</p>}
@@ -96,7 +96,7 @@ export function Modal({ open, onClose, title, description, children }: Props) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close"
-                  className="-mr-1 rounded-xl p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 active:scale-95 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+                  className="-mr-1 rounded-full p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 active:scale-95 dark:hover:bg-white/10 dark:hover:text-zinc-200"
                 >
                   <X className="size-5" aria-hidden />
                 </button>

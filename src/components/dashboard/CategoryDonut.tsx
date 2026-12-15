@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { PieChart as PieIcon } from 'lucide-react';
-import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts';
+import { Cell, Pie, PieChart } from 'recharts';
 import { CATEGORIES } from '../../data/categories';
 import { lastMonths, monthKey } from '../../lib/date';
 import { formatMoney } from '../../lib/format';
@@ -57,8 +57,7 @@ export function CategoryDonut({ className = '' }: { className?: string }) {
       ) : (
         <>
           <div className="relative mx-auto mt-2 size-48">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
+            <PieChart width={192} height={192}>
                 <Pie
                   key={range}
                   data={slices}
@@ -68,7 +67,7 @@ export function CategoryDonut({ className = '' }: { className?: string }) {
                   outerRadius="100%"
                   paddingAngle={2}
                   cornerRadius={6}
-                  stroke={theme === 'dark' ? '#0f1513' : '#ffffff'}
+                  stroke={theme === 'dark' ? '#0c1a13' : '#ffffff'}
                   strokeWidth={2}
                   isAnimationActive={!reduce}
                   animationDuration={900}
@@ -84,14 +83,13 @@ export function CategoryDonut({ className = '' }: { className?: string }) {
                     />
                   ))}
                 </Pie>
-              </PieChart>
-            </ResponsiveContainer>
+            </PieChart>
             <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
               <div>
                 <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
                   {active ? CATEGORIES[active.category].label : 'Total spent'}
                 </p>
-                <p className="mt-0.5 text-lg font-extrabold tracking-tight">
+                <p className="num-display mt-1 text-[1.45rem]">
                   {active ? <span className="tabular">{formatMoney(active.value, currency, { decimals: false })}</span> : <AnimatedMoney value={total} />}
                 </p>
               </div>
@@ -117,7 +115,7 @@ export function CategoryDonut({ className = '' }: { className?: string }) {
                     <span className="tabular text-xs text-zinc-500 dark:text-zinc-400">{pct.toFixed(0)}%</span>
                     <span className="tabular w-24 text-right font-semibold">{formatMoney(s.value, currency, { decimals: false })}</span>
                   </div>
-                  <div className="mt-1.5 ml-[18px] h-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-white/[0.06]">
+                  <div className="mt-1.5 ml-[18px] h-1 overflow-hidden rounded-full bg-forest-800/[0.07] dark:bg-white/[0.06]">
                     <motion.div
                       className="h-full rounded-full"
                       style={{ backgroundColor: c.color }}

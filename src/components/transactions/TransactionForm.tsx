@@ -55,8 +55,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 const labelCls = 'mb-1.5 block text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400';
 const inputCls =
-  'h-11 w-full rounded-xl border bg-white px-3.5 text-sm font-medium text-zinc-900 transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 focus:outline-none dark:bg-white/[0.04] dark:text-zinc-100';
-const borderCls = (bad: boolean) => (bad ? 'border-rose-400 dark:border-rose-500/70' : 'border-zinc-200 dark:border-white/10');
+  'h-11 w-full rounded-2xl border bg-white px-3.5 text-sm font-medium text-zinc-900 transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 focus:outline-none dark:bg-white/[0.04] dark:text-zinc-100';
+const borderCls = (bad: boolean) => (bad ? 'border-rose-400 dark:border-rose-500/70' : 'border-forest-800/15 dark:border-white/10');
 
 export function TransactionForm({ initial, onSubmit, onDelete }: Props) {
   const { currency } = useStore();
@@ -107,10 +107,10 @@ export function TransactionForm({ initial, onSubmit, onDelete }: Props) {
         value={type}
         onChange={changeType}
         className="w-full"
-        activeClassName={type === 'income' ? 'bg-emerald-500 shadow-sm' : 'bg-zinc-900 shadow-sm dark:bg-white'}
+        activeClassName={type === 'income' ? 'bg-zest-400 shadow-sm' : 'bg-forest-800 shadow-sm dark:bg-white'}
         options={[
-          { value: 'expense', label: <span className={type === 'expense' ? 'text-white dark:text-zinc-900' : ''}>Expense</span> },
-          { value: 'income', label: <span className={type === 'income' ? 'text-white' : ''}>Income</span> },
+          { value: 'expense', label: <span className={type === 'expense' ? 'text-white dark:text-forest-900' : ''}>Expense</span> },
+          { value: 'income', label: <span className={type === 'income' ? 'text-forest-900' : ''}>Income</span> },
         ]}
       />
 
@@ -133,7 +133,7 @@ export function TransactionForm({ initial, onSubmit, onDelete }: Props) {
             onBlur={blur('amount')}
             aria-invalid={!!show('amount')}
             aria-describedby="tx-amount-error"
-            className={`${inputCls} ${borderCls(!!show('amount'))} tabular h-16 pl-11 text-3xl font-bold tracking-tight`}
+            className={`${inputCls} ${borderCls(!!show('amount'))} tabular h-16 pl-11 font-display text-[2rem] font-bold tracking-[-0.04em]`}
           />
         </div>
         <FieldError id="tx-amount-error" message={show('amount')} />
@@ -223,12 +223,12 @@ export function TransactionForm({ initial, onSubmit, onDelete }: Props) {
         </div>
       </div>
 
-      <div className="sticky bottom-0 -mx-5 flex flex-col-reverse gap-2 border-t border-zinc-100 bg-white px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:flex-row sm:border-0 sm:bg-transparent sm:p-0 sm:pt-1 dark:border-white/[0.06] dark:bg-zinc-900 sm:dark:bg-transparent">
+      <div className="sticky bottom-0 -mx-5 flex flex-col-reverse gap-2 border-t border-zinc-100 bg-white px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:flex-row sm:border-0 sm:bg-transparent sm:p-0 sm:pt-1 dark:border-white/[0.06] dark:bg-[#0b1912] sm:dark:bg-transparent">
         {onDelete && (
           <button
             type="button"
             onClick={onDelete}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-rose-600 transition hover:bg-rose-50 active:scale-[0.98] dark:text-rose-400 dark:hover:bg-rose-500/10"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold text-rose-600 transition hover:bg-rose-50 active:scale-[0.98] dark:text-rose-400 dark:hover:bg-rose-500/10"
           >
             <Trash2 className="size-4" aria-hidden />
             Delete
@@ -237,7 +237,7 @@ export function TransactionForm({ initial, onSubmit, onDelete }: Props) {
         <motion.button
           type="submit"
           whileTap={{ scale: 0.98 }}
-          className="h-12 shrink-0 rounded-xl bg-gradient-to-r sm:flex-1 from-emerald-500 to-teal-500 text-sm font-bold text-white shadow-lg shadow-emerald-500/25 transition hover:brightness-105"
+          className="h-12 shrink-0 rounded-full bg-zest-400 text-sm font-bold text-forest-900 shadow-[0_12px_28px_-14px_rgba(127,168,12,0.9),inset_0_1px_0_rgba(255,255,255,0.6)] transition hover:bg-zest-300 sm:flex-1"
         >
           {initial ? 'Save changes' : type === 'income' ? 'Add income' : 'Add expense'}
         </motion.button>

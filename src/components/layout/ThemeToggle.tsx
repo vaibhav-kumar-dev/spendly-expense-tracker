@@ -12,7 +12,7 @@ export function ThemeToggle() {
       whileTap={{ scale: 0.9 }}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={dark ? 'Light theme' : 'Dark theme'}
-      className="relative grid size-10 place-items-center overflow-hidden rounded-xl border border-zinc-200 bg-white/80 text-zinc-600 transition hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:text-white"
+      className="relative grid size-10 place-items-center overflow-hidden rounded-full border border-forest-800/10 bg-white/70 text-zinc-700 transition hover:text-ink dark:border-white/10 dark:bg-white/[0.05] dark:text-zinc-300 dark:hover:text-white"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

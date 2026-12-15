@@ -29,7 +29,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-      m.setAttribute('content', theme === 'dark' ? '#0a0f0d' : '#f6f8f7');
+      m.setAttribute('content', theme === 'dark' ? '#050d09' : '#eef3ea');
     });
   }, [theme]);
 

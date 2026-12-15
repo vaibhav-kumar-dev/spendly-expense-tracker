@@ -4,7 +4,7 @@ import { Info } from 'lucide-react';
 import { BudgetBar } from '../components/budgets/BudgetBar';
 import { BudgetCard } from '../components/budgets/BudgetCard';
 import { PageHeader } from '../components/layout/PageHeader';
-import { AnimatedMoney } from '../components/ui/AnimatedMoney';
+import { BigMoney } from '../components/ui/AnimatedMoney';
 import { MonthSelect } from '../components/ui/MonthSelect';
 import { Skeleton } from '../components/ui/Skeleton';
 import { CATEGORIES, EXPENSE_CATEGORIES } from '../data/categories';
@@ -42,37 +42,39 @@ export function Budgets({ loading }: { loading: boolean }) {
 
   return (
     <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-5">
-      <PageHeader title="Budgets" subtitle="Monthly limits per category. Bars turn amber at 80% and red when you go over.">
+      <PageHeader eyebrow="Guardrails" title="Budgets" subtitle="Monthly limits per category. Bars turn amber at 80% and red when you go over.">
         <MonthSelect value={month} months={lastMonths(6)} onChange={setMonth} className="w-full sm:w-48" />
       </PageHeader>
 
-      <motion.section variants={fadeUp} className="glass p-5 sm:p-6" aria-label="Budget summary">
+      <motion.section variants={fadeUp} className="relative isolate overflow-hidden rounded-[2rem] bg-forest-800 p-6 text-mint-50 shadow-[0_30px_60px_-40px_rgba(11,42,29,0.8)] sm:p-8 dark:border dark:border-white/[0.07] dark:bg-forest-900" aria-label="Budget summary">
+        <div className="pointer-events-none absolute -top-24 -right-16 -z-10 size-80 rounded-full bg-zest-400/20 blur-3xl" aria-hidden />
+        <div className="grain pointer-events-none absolute inset-0 -z-10 opacity-[0.1] invert" aria-hidden />
         {loading ? (
           <div className="space-y-4">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="h-8 w-56" />
-            <Skeleton className="h-3" />
+            <Skeleton className="h-4 w-32 !bg-white/10" />
+            <Skeleton className="h-10 w-56 !bg-white/10" />
+            <Skeleton className="h-3 !bg-white/10" />
           </div>
         ) : (
           <>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">Spent in {monthLabel(month)}</p>
-                <p className="mt-1 text-3xl font-extrabold tracking-tight">
-                  <AnimatedMoney value={totalSpent} />
-                  <span className="tabular text-base font-semibold text-zinc-400"> of {formatMoney(totalLimit, currency, { decimals: false })}</span>
+                <p className="text-sm font-semibold text-mint-100/70">Spent in {monthLabel(month)}</p>
+                <p className="mt-2 text-[2.8rem] sm:text-[3.4rem]">
+                  <BigMoney value={totalSpent} />
+                  <span className="font-display text-lg font-semibold tracking-[-0.02em] text-mint-100/60"> of {formatMoney(totalLimit, currency, { decimals: false })}</span>
                 </p>
               </div>
-              <div className="flex gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-emerald-700 dark:text-emerald-400">{counts.ok} on track</span>
-                <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-amber-700 dark:text-amber-400">{counts.warn} near limit</span>
-                <span className="rounded-full bg-rose-500/10 px-2.5 py-1 text-rose-700 dark:text-rose-400">{counts.over} over</span>
+              <div className="flex flex-wrap gap-2 text-xs font-bold">
+                <span className="rounded-full bg-zest-400 px-3 py-1 text-forest-900">{counts.ok} on track</span>
+                <span className="rounded-full bg-amber-300/90 px-3 py-1 text-amber-950">{counts.warn} near limit</span>
+                <span className="rounded-full bg-rose-400 px-3 py-1 text-rose-950">{counts.over} over</span>
               </div>
             </div>
             <div className="mt-5">
-              <BudgetBar spent={totalSpent} limit={totalLimit} label="Total budget used" delay={0.15} />
+              <BudgetBar spent={totalSpent} limit={totalLimit} label="Total budget used" delay={0.15} trackClassName="bg-white/10" />
             </div>
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-mint-100/70">
               <Info className="size-3.5 shrink-0" aria-hidden />
               Budgets repeat every month. Demo data only — not financial advice.
             </p>

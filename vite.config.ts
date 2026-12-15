@@ -6,6 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
-  // Recharts + Motion make one ~260 kB gzipped bundle; fine for a single-page demo.
+  // Main bundle (React, Recharts, Motion) is ~270 kB gzipped; three.js + R3F load lazily in their own chunk.
   build: { chunkSizeWarningLimit: 1000 },
 })

@@ -3,12 +3,56 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Greens-tinted neutrals: every zinc utility picks up a hint of forest */
+  --color-zinc-50: oklch(0.985 0.005 155);
+  --color-zinc-100: oklch(0.962 0.009 155);
+  --color-zinc-200: oklch(0.915 0.014 155);
+  --color-zinc-300: oklch(0.86 0.018 155);
+  --color-zinc-400: oklch(0.7 0.022 155);
+  --color-zinc-500: oklch(0.56 0.024 155);
+  --color-zinc-600: oklch(0.45 0.024 155);
+  --color-zinc-700: oklch(0.37 0.024 155);
+  --color-zinc-800: oklch(0.27 0.022 155);
+  --color-zinc-900: oklch(0.205 0.022 155);
+  --color-zinc-950: oklch(0.15 0.02 155);
+
+  /* Brand */
+  --color-paper: #eef3ea;
+  --color-night: #050d09;
+  --color-ink: #0b1d14;
+  --color-forest-950: #04110b;
+  --color-forest-900: #071a11;
+  --color-forest-800: #0b2a1d;
+  --color-forest-700: #11402c;
+  --color-forest-600: #17573c;
+  --color-mint-50: #f1fbf4;
+  --color-mint-100: #dff6e7;
+  --color-mint-200: #c3eed3;
+  --color-mint-300: #96e0b5;
+  --color-zest-200: #e6fd9a;
+  --color-zest-300: #d4fb5c;
+  --color-zest-400: #c6f432;
+  --color-zest-500: #a6d61a;
+  --color-zest-600: #7fa80c;
+
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-coin-spin: coin-spin 1.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  --animate-marquee: marquee 38s linear infinite;
 
   @keyframes shimmer {
     0% { transform: translateX(-100%); }
     100% { transform: translateX(100%); }
+  }
+  @keyframes coin-spin {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
 }
 
@@ -21,11 +65,13 @@
     color-scheme: dark;
   }
   body {
-    @apply min-h-dvh bg-[#f6f8f7] font-sans text-zinc-900 antialiased dark:bg-[#0a0f0d] dark:text-zinc-100;
-    font-feature-settings: "cv11", "ss01";
+    @apply min-h-dvh bg-paper font-sans text-ink antialiased dark:bg-night dark:text-zinc-100;
+  }
+  h1, h2, h3, .font-display {
+    font-optical-sizing: auto;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-emerald-500;
+    @apply outline-2 outline-offset-2 outline-emerald-500 dark:outline-zest-400;
   }
   input[type="date"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
@@ -44,8 +90,42 @@
   }
 }
 
+/*
+  Bento tile surface. A soft spotlight follows the pointer: App sets --mx / --my
+  on whichever tile is under the cursor (see useSpotlight).
+*/
 @utility glass {
-  @apply rounded-2xl border border-zinc-200/80 bg-white/75 shadow-[0_1px_2px_rgba(16,24,20,0.04),0_8px_24px_-12px_rgba(16,24,20,0.08)] backdrop-blur-xl dark:border-white/[0.07] dark:bg-white/[0.035] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_12px_32px_-16px_rgba(0,0,0,0.6)];
+  position: relative;
+  border-radius: 1.75rem;
+  border: 1px solid color-mix(in oklab, var(--color-forest-800) 9%, transparent);
+  background-color: rgb(255 255 255 / 0.82);
+  background-image: radial-gradient(
+    520px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in oklab, var(--color-zest-400) 20%, transparent),
+    transparent 42%
+  );
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 1px 2px rgb(11 42 29 / 0.04),
+    0 18px 40px -28px rgb(11 42 29 / 0.28);
+  &:where(.dark, .dark *) {
+    border-color: rgb(255 255 255 / 0.065);
+    background-color: rgb(12 26 19 / 0.78);
+    background-image: radial-gradient(
+      520px circle at var(--mx, -999px) var(--my, -999px),
+      color-mix(in oklab, var(--color-zest-400) 9%, transparent),
+      transparent 42%
+    );
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.045) inset,
+      0 24px 48px -32px rgb(0 0 0 / 0.8);
+  }
+}
+
+/* Film grain: an SVG turbulence tile, generated in CSS so nothing is downloaded */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 @utility no-scrollbar {
@@ -57,6 +137,47 @@
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Tight, characterful display numbers */
+@utility num-display {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+/* A tiny CSS-only coin (toasts, placeholders): two faces + a rim, spun in 3D */
+.css-coin-wrap {
+  container-type: size;
+  perspective: 200px;
+}
+.css-coin {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.css-coin > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  backface-visibility: hidden;
+  background: radial-gradient(circle at 35% 30%, #f3ffc4 0%, #c6f432 45%, #6f9a0a 100%);
+  box-shadow: inset 0 0 0 2px rgb(11 42 29 / 0.18), inset 0 -3px 6px rgb(11 42 29 / 0.25);
+}
+.css-coin > span::after {
+  content: "S";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 62cqh;
+  color: #0b2a1d;
+}
+.css-coin > span:last-child {
+  transform: rotateY(180deg);
 }
 
 .recharts-wrapper,

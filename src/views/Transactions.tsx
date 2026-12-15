@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { Download, Search, SearchX, X } from 'lucide-react';
+import { Download, Search, X } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
+import { MiniCoin } from '../components/three/MiniCoin';
 import { TransactionRow } from '../components/transactions/TransactionRow';
 import { MonthSelect } from '../components/ui/MonthSelect';
 import { Segmented } from '../components/ui/Segmented';
@@ -91,12 +92,12 @@ export function Transactions({ loading }: { loading: boolean }) {
 
   return (
     <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-5">
-      <PageHeader title="Transactions" subtitle="Search, filter and tidy up every entry.">
+      <PageHeader eyebrow="Ledger" title="Transactions" subtitle="Search, filter and tidy up every entry.">
         <motion.button
           type="button"
           whileTap={{ scale: 0.97 }}
           onClick={() => exportCSV(filtered)}
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-zinc-200 bg-white/80 px-3.5 text-sm font-semibold text-zinc-700 transition hover:border-zinc-300 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/20"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-forest-800/15 bg-white/70 px-4 text-sm font-semibold text-forest-800 transition hover:border-forest-800/30 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-white/20"
         >
           <Download className="size-4" aria-hidden />
           Export CSV
@@ -113,7 +114,7 @@ export function Transactions({ loading }: { loading: boolean }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search notes or categories"
-              className="h-10 w-full rounded-xl border border-zinc-200 bg-white/80 pr-9 pl-10 text-sm font-medium transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 focus:outline-none dark:border-white/10 dark:bg-white/[0.04] [&::-webkit-search-cancel-button]:hidden"
+              className="h-10 w-full rounded-full border border-forest-800/10 bg-white/80 pr-9 pl-10 text-sm font-medium transition placeholder:text-zinc-500 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 focus:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:placeholder:text-zinc-500 [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -155,8 +156,8 @@ export function Transactions({ loading }: { loading: boolean }) {
                 aria-pressed={active}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                   active
-                    ? 'border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-500/30'
-                    : 'border-zinc-200 bg-white/70 text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-white'
+                    ? 'border-forest-800 bg-forest-800 text-zest-300 shadow-sm shadow-forest-800/30 dark:border-zest-400 dark:bg-zest-400 dark:text-forest-900'
+                    : 'border-forest-800/10 bg-white/70 text-zinc-700 hover:border-forest-800/25 hover:text-ink dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:text-white'
                 }`}
               >
                 {meta && <meta.icon className="size-3.5" style={active ? undefined : { color: meta.color }} aria-hidden />}
@@ -169,32 +170,30 @@ export function Transactions({ loading }: { loading: boolean }) {
 
       <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-5 gap-y-1 px-1 text-sm text-zinc-500 dark:text-zinc-400" aria-live="polite">
         <span>
-          <span className="font-semibold text-zinc-900 dark:text-zinc-100">{filtered.length}</span> transaction{filtered.length === 1 ? '' : 's'}
+          <span className="font-semibold text-ink dark:text-zinc-100">{filtered.length}</span> transaction{filtered.length === 1 ? '' : 's'}
         </span>
         <span>
-          In <span className="tabular font-semibold text-emerald-600 dark:text-emerald-400">{formatMoney(income, currency)}</span>
+          In <span className="tabular font-semibold text-emerald-700 dark:text-zest-300">{formatMoney(income, currency)}</span>
         </span>
         <span>
-          Out <span className="tabular font-semibold text-zinc-900 dark:text-zinc-100">{formatMoney(expense, currency)}</span>
+          Out <span className="tabular font-semibold text-ink dark:text-zinc-100">{formatMoney(expense, currency)}</span>
         </span>
-        {touch && <span className="w-full text-xs text-zinc-400 sm:w-auto">Tip: swipe a row left to delete</span>}
+        {touch && <span className="w-full text-xs text-zinc-500 sm:w-auto">Tip: swipe a row left to delete</span>}
       </motion.div>
 
       {loading ? (
         <ListSkeleton />
       ) : groups.length === 0 ? (
-        <motion.div variants={fadeUp} className="glass grid place-items-center px-6 py-16 text-center">
-          <div className="grid size-14 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <SearchX className="size-6" aria-hidden />
-          </div>
-          <h2 className="mt-4 font-bold">{transactions.length === 0 ? 'No transactions yet' : 'Nothing matches these filters'}</h2>
+        <motion.div variants={fadeUp} className="glass grid place-items-center px-6 py-12 text-center">
+          <MiniCoin className="size-32" />
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.03em]">{transactions.length === 0 ? 'No transactions yet' : 'Nothing matches these filters'}</h2>
           <p className="mt-1 max-w-xs text-sm text-zinc-500 dark:text-zinc-400">
             {transactions.length === 0 ? 'Add your first expense or income to get started.' : 'Try another month, category or search term.'}
           </p>
           <button
             type="button"
             onClick={transactions.length === 0 ? openAdd : hasFilters ? clearFilters : () => setMonth('all')}
-            className="mt-5 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-white shadow-md shadow-emerald-500/25 transition active:scale-95"
+            className="mt-5 rounded-full bg-zest-400 px-5 py-2.5 text-sm font-bold text-forest-900 shadow-md shadow-zest-500/30 transition hover:bg-zest-300 active:scale-95"
           >
             {transactions.length === 0 ? 'Add transaction' : hasFilters ? 'Clear filters' : 'Show all months'}
           </button>
@@ -217,9 +216,9 @@ export function Transactions({ loading }: { loading: boolean }) {
                     aria-label={dayLabel(date)}
                   >
                     <div className="flex items-center justify-between px-2 pt-1 pb-2 sm:px-3">
-                      <h2 className="text-xs font-bold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{dayLabel(date)}</h2>
+                      <h2 className="font-display text-sm font-bold tracking-[-0.01em] text-forest-700 dark:text-mint-200">{dayLabel(date)}</h2>
                       <span
-                        className={`tabular text-xs font-semibold ${net >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'}`}
+                        className={`tabular text-xs font-semibold ${net >= 0 ? 'text-emerald-700 dark:text-zest-300' : 'text-zinc-500 dark:text-zinc-400'}`}
                       >
                         {net >= 0 ? '+' : '−'}
                         {formatMoney(Math.abs(net), currency)}

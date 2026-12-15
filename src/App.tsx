@@ -5,6 +5,7 @@ import { MobileHeader } from './components/layout/MobileHeader';
 import { MobileTabBar } from './components/layout/MobileTabBar';
 import { Sidebar } from './components/layout/Sidebar';
 import { useHashRoute } from './hooks/useHashRoute';
+import { useSpotlight } from './hooks/useSpotlight';
 import { EditorProvider, useEditor } from './state/editor';
 import { StoreProvider } from './state/store';
 import { ThemeProvider } from './state/theme';
@@ -13,13 +14,17 @@ import { Budgets } from './views/Budgets';
 import { Dashboard } from './views/Dashboard';
 import { Transactions } from './views/Transactions';
 
-function Backdrop() {
+/** Soft aurora behind everything, plus a film-grain layer on top. */
+function Atmosphere() {
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-      <div className="absolute -top-40 -left-32 size-[34rem] rounded-full bg-emerald-300/25 blur-3xl dark:bg-emerald-500/10" />
-      <div className="absolute top-1/3 -right-40 size-[30rem] rounded-full bg-teal-200/30 blur-3xl dark:bg-teal-500/[0.07]" />
-      <div className="absolute -bottom-48 left-1/3 size-[28rem] rounded-full bg-sky-200/20 blur-3xl dark:bg-cyan-500/[0.05]" />
-    </div>
+    <>
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
+        <div className="absolute -top-48 -left-40 size-[38rem] rounded-full bg-mint-300/45 blur-3xl dark:bg-emerald-500/[0.09]" />
+        <div className="absolute top-1/4 -right-48 size-[32rem] rounded-full bg-zest-300/35 blur-3xl dark:bg-zest-400/[0.05]" />
+        <div className="absolute -bottom-56 left-1/4 size-[30rem] rounded-full bg-emerald-200/40 blur-3xl dark:bg-teal-500/[0.05]" />
+      </div>
+      <div className="grain pointer-events-none fixed inset-0 z-[90] opacity-[0.06] dark:opacity-[0.045] dark:invert" aria-hidden />
+    </>
   );
 }
 
@@ -27,9 +32,10 @@ function Shell() {
   const { route } = useHashRoute();
   const { openAdd } = useEditor();
   const [loading, setLoading] = useState(true);
+  useSpotlight();
 
   useEffect(() => {
-    const t = window.setTimeout(() => setLoading(false), 650);
+    const t = window.setTimeout(() => setLoading(false), 600);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -47,11 +53,11 @@ function Shell() {
 
   return (
     <div className="flex min-h-dvh">
-      <Backdrop />
+      <Atmosphere />
       <Sidebar route={route} />
       <div className="flex min-w-0 flex-1 flex-col">
         <MobileHeader />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-32 sm:px-6 lg:px-10 lg:pt-9 lg:pb-10">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-10">
           <AnimatePresence mode="wait">
             <motion.div key={route} exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}>
               {route === 'dashboard' && <Dashboard loading={loading} />}
@@ -59,12 +65,13 @@ function Shell() {
               {route === 'budgets' && <Budgets loading={loading} />}
             </motion.div>
           </AnimatePresence>
-          <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-zinc-200/70 pt-5 text-xs text-zinc-400 sm:flex-row lg:hidden dark:border-white/[0.06]">
+          <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-forest-800/[0.08] pt-5 text-xs text-zinc-500 sm:flex-row lg:hidden dark:border-white/[0.06]">
             <span>Spendly · demo data only, stored in your browser</span>
             <Credit />
           </footer>
-          <p className="mt-10 hidden text-xs text-zinc-400 lg:block">
-            Spendly is a portfolio demo. All data is fictional and stays in your browser’s local storage. Press <kbd className="rounded border border-zinc-300 px-1 font-sans dark:border-white/15">N</kbd> to add a transaction.
+          <p className="mt-10 hidden text-xs text-zinc-500 lg:block">
+            Spendly is a portfolio demo. All data is fictional and stays in your browser’s local storage. Press{' '}
+            <kbd className="rounded border border-zinc-300 px-1 font-sans dark:border-white/15">N</kbd> to add a transaction.
           </p>
         </main>
       </div>
